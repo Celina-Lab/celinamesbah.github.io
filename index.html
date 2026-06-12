@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celina Mesbah – Beauty Systems</title>
+
+  <meta name="description" content="Beauty Systems : le site personnel de Celina Mesbah, ingénieure qui conçoit des expériences et des projets dans les univers beauté, mode et luxe.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f4f0ea;
+      --bg-soft: #ebe1d6;
+      --ink: #181511;
+      --muted: #74675b;
+      --line: #d7c8b7;
+      --accent: #866850;
+      --accent-soft: rgba(134,104,80,0.14);
+      --panel: #fdf8f2;
+
+      --radius-pill: 999px;
+      --shadow-soft: 0 40px 90px rgba(20,13,7,0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, #eadbcc, var(--bg) 45%, #faf6f2);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* --- MOTIFS ANIMÉS EN ARRIÈRE‑PLAN --- */
+
+    .bg-motifs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+      opacity: 0.9;
+    }
+
+    .bg-bubble {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(18px);
+      opacity: 0.7;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(206,182,155,0.15));
+      animation: floatBubble 40s linear infinite;
+    }
+
+    .bg-bubble:nth-child(1) {
+      width: 220px;
+      height: 220px;
+      top: 10%;
+      left: -80px;
+      animation-duration: 50s;
+    }
+
+    .bg-bubble:nth-child(2) {
+      width: 160px;
+      height: 160px;
+      top: 60%;
+      right: -60px;
+      animation-duration: 45s;
+      animation-direction: reverse;
+    }
+
+    .bg-bubble:nth-child(3) {
+      width: 260px;
+      height: 260px;
+      bottom: -120px;
+      left: 25%;
+      animation-duration: 55s;
+    }
+
+    .bg-bubble:nth-child(4) {
+      width: 120px;
+      height: 120px;
+      top: 30%;
+      right: 20%;
+      animation-duration: 48s;
+      animation-direction: alternate;
+    }
+
+    @keyframes floatBubble {
+      0%   { transform: translate3d(0, 0, 0); }
+      25%  { transform: translate3d(30px, -40px, 0); }
+      50%  { transform: translate3d(-10px, -20px, 0); }
+      75%  { transform: translate3d(-30px, 20px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    /* Layout global */
+
+    .frame {
+      min-height: 100vh;
+      padding: 18px 18px 42px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .shell {
+      width: min(1120px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    header.site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      mix-blend-mode: multiply;
+    }
+
+    .logo-wordmark {
+      font-family: "Cormorant Garamond", serif;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.82rem;
+    }
+
+    .logo-wordmark span {
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Scènes */
+
+    .scene {
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,0.9);
+      background: radial-gradient(circle at top left, var(--panel), #f1e4d6);
+      box-shadow: var(--shadow-soft);
+      padding: 26px 26px 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 52%) minmax(0, 48%);
+      gap: 22px;
+      align-items: stretch;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scene::before {
+      /* fine texture diagonale */
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.09;
+      background-image: linear-gradient(135deg, rgba(255,255,255,0.45) 1px, transparent 1px);
+      background-size: 14px 14px;
+      mix-blend-mode: soft-light;
+    }
+
+    .scene-inner {
+      position: relative;
+      z-index: 1;
+      display: contents;
+    }
+
+    .scene--reverse {
+      grid-template-columns: minmax(0, 48%) minmax(0, 52%);
+    }
+
+    @media (max-width: 860px) {
+      .frame {
+        padding: 12px 10px 36px;
+      }
+      .scene,
+      .scene--reverse {
+        grid-template-columns: 1fr;
+        padding: 20px 18px 22px;
+      }
+    }
+
+    .scene-left,
+    .scene-right {
+      position: relative;
+    }
+
+    /* Chapitre 1 */
+
+    .name-block { margin-top: 10px; }
+
+    .name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.4rem, 1.8rem + 2vw, 3.1rem);
+      line-height: 0.96;
+      margin-bottom: 8px;
+    }
+
+    .role-line {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-line {
+      font-size: 0.96rem;
+      color: var(--muted);
+      max-width: 28rem;
+    }
+
+    .meta-lines {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 18px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .meta-lines a {
+      text-decoration: underline;
+      text-decoration-color: rgba(134,104,80,0.5);
+      text-underline-offset: 3px;
+    }
+
+    .prologue-image {
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.95);
+      background: conic-gradient(from 220deg, #f5eadf, #e5d2c1, #f7eee3, #f5eadf);
+      position: relative;
+      overflow: hidden;
+      min-height: 230px;
+    }
+
+    .prologue-overlay {
+      position: absolute;
+      inset: 14px 14px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.9);
+      background: linear-gradient(160deg, #fdf8f2, rgba(248,241,233,0.4));
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .prologue-overlay-top {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .prologue-overlay-bottom {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    /* Chapitre 2 – cas d’usage */
+
+    .scene-title-small {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .scene-title-main {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .scene-text {
+      font-size: 0.9rem;
+      color: #3c3228;
+      margin-bottom: 14px;
+    }
+
+    .use-cases {
+      display: grid;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .case {
+      display: grid;
+      grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+      gap: 12px;
+      align-items: start;
+      padding: 10px 10px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.84);
+      border: 1px solid rgba(215,200,184,0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case::before {
+      /* petit motif animé intérieur */
+      content: "";
+      position: absolute;
+      right: -20px;
+      top: -20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(205,175,144,0.25));
+      opacity: 0.6;
+      transform: translate3d(0,0,0);
+      animation: caseMotif 24s linear infinite;
+    }
+
+    @keyframes caseMotif {
+      0% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-10px, 14px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .case-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .case-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .case-text {
+      font-size: 0.85rem;
+      color: #42372d;
+    }
+
+    /* Chapitre 3 – timeline abstraite */
+
+    .timeline-soft {
+      display: grid;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #40352a;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: minmax(0, 28%) minmax(0, 72%);
+      gap: 6px;
+      align-items: baseline;
+      border-bottom: 1px dashed rgba(215,200,184,0.8);
+      padding-bottom: 6px;
+    }
+
+    .timeline-row:last-child {
+      border-bottom: none;
+    }
+
+    .timeline-year {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .timeline-line {
+      font-size: 0.86rem;
+    }
+
+    /* Casting call */
+
+    .cta-block { text-align: center; }
+
+    .cta-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    .cta-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-inline: auto;
+      margin-bottom: 16px;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fdf7f1;
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.92);
+      border-color: rgba(215,200,184,0.9);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      background: var(--accent-soft);
+    }
+
+    .footer-line {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .scene {
+        padding: 18px 16px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- MOTIFS ANIMÉS GLOBAL -->
+  <div class="bg-motifs" aria-hidden="true">
+    <div class="bg-bubble"></div>
+    <div class="bg-bubble"></div>
+    <div class="bg-bubble"></div>
+    <div class="bg-bubble"></div>
+  </div>
+
+  <div class="frame">
+    <div class="shell">
+      <!-- Header -->
+      <header class="site-header">
+        <div class="logo-wordmark"><span>Celina</span> Mesbah · Beauty Systems</div>
+        <nav class="nav-links" aria-label="Navigation">
+          <a href="#chapitre-1">Prologue</a>
+          <a href="#chapitre-2">Cas d’usage</a>
+          <a href="#chapitre-3">Ligne du temps</a>
+          <a href="#casting">Casting call</a>
+        </nav>
+      </header>
+
+      <!-- CHAPITRE 1 -->
+      <section class="scene" id="chapitre-1">
+        <div class="scene-inner">
+          <div class="scene-left">
+            <div class="pill">
+              <span class="pill-dot"></span>
+              Beauté · Mode · Luxe
+            </div>
+            <div class="name-block">
+              <h1 class="name">Celina Mesbah</h1>
+              <div class="role-line">Ingénieure qui pense en expériences, pas seulement en circuits.</div>
+              <p class="hero-line">
+                Je viens de la conception électronique, je parle données, contraintes, systèmes.  
+                Mais ce que je préfère, ce sont les univers où un produit se vit, se touche, se regarde – comme la beauté et la mode.
+              </p>
+            </div>
+            <div class="meta-lines">
+              <span>Basée en Île‑de‑France.</span>
+              <span>
+                Envoyer un email :
+                <a href="mailto:mesbahcelinna@gmail.com">mesbahcelinna@gmail.com</a>
+              </span>
+              <span>
+                Voir mon profil :
+                <a href="https://www.linkedin.com/in/celina-mesbah-12347b256/" target="_blank" rel="noopener noreferrer">
+                  linkedin.com/in/celina-mesbah-12347b256
+                </a>
+              </span>
+            </div>
+          </div>
+
+          <div class="scene-right">
+            <div class="prologue-image">
+              <div class="prologue-overlay">
+                <div class="prologue-overlay-top">
+                  CV, portfolio – tout sur une seule page.
+                </div>
+                <div class="prologue-overlay-bottom">
+                  Plutôt qu’un document Word, j’ai choisi un lookbook.  
+                  Ce n’est pas un exercice de style : c’est une façon de vous montrer comment je pense un produit, une interface, une expérience.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPITRE 2 -->
+      <section class="scene scene--reverse" id="chapitre-2">
+        <div class="scene-inner">
+          <div class="scene-left">
+            <div class="scene-title-small">Études de cas imaginées</div>
+            <h2 class="scene-title-main">Si vous me mettez dans votre équipe.</h2>
+            <p class="scene-text">
+              Pas besoin d’un organigramme complet pour comprendre ce que je peux faire. Voici trois situations concrètes, telles que je les imagine dans une maison de beauté ou de mode.
+            </p>
+          </div>
+
+          <div class="scene-right">
+            <div class="use-cases">
+              <article class="case">
+                <div>
+                  <div class="case-label">Beauty Tech</div>
+                  <div class="case-title">Un tableau de bord pour une gamme skincare</div>
+                </div>
+                <p class="case-text">
+                  Traduire des données (ventes, retours, avis, stocks) en un dashboard simple que l’équipe marketing peut lire en 2 minutes.  
+                  Mon rôle : structurer, prioriser, rendre la complexité lisible.
+                </p>
+              </article>
+
+              <article class="case">
+                <div>
+                  <div class="case-label">Digital</div>
+                  <div class="case-title">Une page e‑commerce qui raconte une histoire</div>
+                </div>
+                <p class="case-text">
+                  Décrire un produit en parlant de textures, de bénéfices, de rituels, tout en respectant les contraintes techniques d’un site.  
+                  Mon rôle : être le pont entre les contraintes et l’émotion.
+                </p>
+              </article>
+
+              <article class="case">
+                <div>
+                  <div class="case-label">Projet</div>
+                  <div class="case-title">Un lancement orchestré sans perdre le fil</div>
+                </div>
+                <p class="case-text">
+                  Donner de la structure : qui fait quoi, à quel moment, avec quel risque si on glisse.  
+                  Mon rôle : coordonner, rassurer, faire avancer – sans écraser la créativité.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPITRE 3 -->
+      <section class="scene" id="chapitre-3">
+        <div class="scene-inner">
+          <div class="scene-left">
+            <div class="scene-title-small">Ligne du temps</div>
+            <h2 class="scene-title-main">Ce qui m’a construite.</h2>
+            <p class="scene-text">
+              Plutôt qu’un empilement de dates, voici une ligne du temps racontée.  
+              L’idée : comprendre ce que chaque étape m’a réellement apporté – et comment cela peut servir une marque aujourd’hui.
+            </p>
+          </div>
+
+          <div class="scene-right">
+            <div class="timeline-soft">
+              <div class="timeline-row">
+                <div class="timeline-year">2023 – Aujourd’hui</div>
+                <div class="timeline-line">
+                  Chez <strong>CAMECA</strong>, j’apprends la rigueur industrielle : systèmes complexes, exigences fortes, bugs à résoudre pour de vrai – pas dans un exercice.
+                </div>
+              </div>
+              <div class="timeline-row">
+                <div class="timeline-year">En parallèle</div>
+                <div class="timeline-line">
+                  Je construis des projets web et digitaux, je maquette des univers beauté / mode, je réfléchis à l’e‑commerce comme un endroit où l’on “flâne” plutôt qu’un simple catalogue.
+                </div>
+              </div>
+              <div class="timeline-row">
+                <div class="timeline-year">2023</div>
+                <div class="timeline-line">
+                  Chez <strong>Forsee Power</strong>, je touche à l’innovation dans l’électrique : contraintes fortes, enjeux de fiabilité, transversalité.  
+                  Ce que je garde : l’idée qu’un système n’est jamais isolé.
+                </div>
+              </div>
+              <div class="timeline-row">
+                <div class="timeline-year">2022 – 2023</div>
+                <div class="timeline-line">
+                  En Master à <strong>Paris‑Saclay</strong>, je découvre les systèmes aéronautiques & spatiaux : un bon entraînement pour penser “macro” quand on vient du “micro”.
+                </div>
+              </div>
+              <div class="timeline-row">
+                <div class="timeline-year">Avant</div>
+                <div class="timeline-line">
+                  En ingénierie électronique & instrumentation, j’ai appris à lire des schémas, à diagnostiquer, à documenter.  
+                  C’est ce socle technique qui me permet aujourd’hui de rester crédible en parlant de tech – même dans un univers beauté.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CASTING CALL -->
+      <section class="scene" id="casting">
+        <div class="scene-inner">
+          <div class="scene-left">
+            <div class="cta-block">
+              <div class="scene-title-small">Casting call</div>
+              <h2 class="cta-title">Pour quel rôle je me présente.</h2>
+              <p class="cta-text">
+                  
+              Je me projette comme <strong>chargée de projet</strong>, <strong>coordinatrice</strong> ou <strong>spécialiste junior digital / Beauty Tech / e‑commerce</strong>, dans une équipe qui a besoin d’une personne rigoureuse, curieuse, et sincèrement intéressée par la beauté / mode.
+              </p>
+              <div class="cta-actions">
+                <a class="btn btn-primary" href="mailto:mesbahcelinna@gmail.com">Écrire à Celina</a>
+                <a class="btn btn-ghost" href="https://www.linkedin.com/in/celina-mesbah-12347b256/" target="_blank" rel="noopener noreferrer">
+                  Ouvrir le profil LinkedIn
+                </a>
+              </div>
+              <div class="footer-line">
+                Ce site n’est pas un CV : c’est une démonstration de comment je pourrais penser votre marque de l’intérieur.
+              </div>
+            </div>
+          </div>
+
+          <div class="scene-right" aria-hidden="true">
+            <!-- espace visuel : tu pourras y mettre une vraie image lookbook plus tard -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Reveal des scènes
+    gsap.utils.toArray(".scene").forEach((scene) => {
+      gsap.from(scene, {
+        opacity: 0,
+        y: 40,
+        duration: 0.9,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: scene,
+          start: "top 80%",
+          toggleActions: "play none none none"
+        }
+      });
+    });
+
+    // Reveal des titres / textes
+    gsap.utils.toArray(".scene-title-main, .name").forEach((el) => {
+      gsap.from(el, {
+        opacity: 0,
+        y: 24,
+        duration: 0.7,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+          toggleActions: "play none none none"
+        }
+      });
+    });
+
+    // Stagger sur les cas d’usage
+    gsap.utils.toArray(".case").forEach((el, i) => {
+      gsap.from(el, {
+        opacity: 0,
+        y: 18,
+        duration: 0.6,
+        delay: i * 0.05,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+          toggleActions: "play none none none"
+        }
+      });
+    });
+
+    // Parallax léger sur l'image prologue
+    gsap.to(".prologue-overlay", {
+      yPercent: -8,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".prologue-image",
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+
+    // Fade-in du body
+    gsap.from("body", {
+      opacity: 0,
+      duration: 0.6,
+      ease: "power1.out"
+    });
+  </script>
+</body>
+</html>
